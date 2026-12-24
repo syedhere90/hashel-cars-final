@@ -3,12 +3,13 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import Logo from "@/components/Logo";
 import SignOutButton from "@/components/SignOutButton";
+import SubmitCarForm from "@/components/SubmitCarForm";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Account | Hashel Car Sales LTD",
-  description: "Manage your saved cars, finance quotes and showroom appointments.",
+  description: "Manage your account and submit a new car listing.",
 };
 
 export default async function AccountPage() {
@@ -29,34 +30,44 @@ export default async function AccountPage() {
   }
 
   return (
-    <section className="login">
-      <div className="login__glow" aria-hidden="true" />
-      <div className="container login__inner">
-        <div className="login__copy">
-          <span className="eyebrow eyebrow--light">Customer account</span>
-          <h1>Your showroom hub</h1>
-          <p>
-            You are signed in as <strong>{user.email}</strong>. Your saved vehicles, finance
-            enquiries, and showroom bookings are linked to this account.
-          </p>
-          <ul>
-            <li>Saved shortlist &amp; vehicle alerts</li>
-            <li>Finance quotes &amp; part-exchange history</li>
-            <li>Upcoming showroom test drives</li>
-          </ul>
+    <section className="dashboard">
+      <div className="container">
+        <div className="dashboard__header">
+          <div>
+            <span className="eyebrow eyebrow--light">Customer account</span>
+            <h1>Your showroom hub</h1>
+            <p className="dashboard__sub">
+              Signed in as <strong>{user.email}</strong>. Submit a vehicle for our showroom
+              team to review or manage your account below.
+            </p>
+          </div>
+          <div className="dashboard__links">
+            <Link href="/admin" className="btn btn--outline-dark">
+              Blog Admin
+            </Link>
+            <Link href="/#cars" className="btn btn--light">
+              Browse Stock
+            </Link>
+          </div>
         </div>
 
-        <div className="login__card">
-          <Logo dark />
-          <h2>Account details</h2>
-          <p className="login__sub">Signed in with {user.email}</p>
-          <p className="login__note">
-            Account ID: <code>{user.id}</code>
-          </p>
-          <SignOutButton />
-          <Link href="/#cars" className="login__back">
-            &larr; Browse current stock
-          </Link>
+        <div className="account-layout">
+          <div className="panel account-card">
+            <Logo />
+            <h2>Account details</h2>
+            <p className="panel__muted">Signed in with {user.email}</p>
+            <p className="panel__muted">
+              Account ID: <code>{user.id}</code>
+            </p>
+            <div className="account-card__actions">
+              <SignOutButton />
+              <Link href="/" className="login__back">
+                &larr; Back to showroom
+              </Link>
+            </div>
+          </div>
+
+          <SubmitCarForm userId={user.id} userEmail={user.email} />
         </div>
       </div>
     </section>

@@ -9,6 +9,7 @@ const links = [
   { label: "Home", href: "/#home" },
   { label: "Cars", href: "/#cars" },
   { label: "About", href: "/#about" },
+  { label: "Admin", href: "/admin" },
 ];
 
 export default function Navbar() {
@@ -51,7 +52,7 @@ export default function Navbar() {
     <header className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
       <div className="container navbar__inner">
         <Link href="/#home" className="navbar__brand" aria-label="Hashel Car Sales home">
-          <Logo dark />
+          <Logo />
         </Link>
 
         <nav className="navbar__links" aria-label="Primary">
