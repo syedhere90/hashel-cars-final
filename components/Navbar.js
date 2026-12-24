@@ -51,7 +51,7 @@ export default function Navbar() {
     <header className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
       <div className="container navbar__inner">
         <Link href="/#home" className="navbar__brand" aria-label="Hashel Car Sales home">
-          <Logo />
+          <Logo dark />
         </Link>
 
         <nav className="navbar__links" aria-label="Primary">

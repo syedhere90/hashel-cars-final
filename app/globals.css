@@ -11,17 +11,12 @@
   --grey-100: #eceef1;
   --grey-50: #f7f8f9;
   --white: #ffffff;
-  --gradient-main: linear-gradient(135deg, #4d505a 0%, #40434c 34%, #30333a 68%, #26282e 100%);
-  --gradient-brand: linear-gradient(
-    90deg,
-    #1734fc 0%,
-    #6e39fb 20%,
-    #8624e9 40%,
-    #b324e2 60%,
-    #e000a5 80%,
-    #fb1521 100%
-  );
-  --gradient-footer: linear-gradient(135deg, #141519 0%, #202227 55%, #16171b 100%);
+  --crimson: #b91c1c;
+  --crimson-bright: #dc2626;
+  --crimson-soft: #fef2f2;
+  --gradient-main: linear-gradient(135deg, #1b1f26 0%, #16191f 50%, #111318 100%);
+  --gradient-brand: linear-gradient(180deg, #ffffff 0%, #f5f5f4 100%);
+  --gradient-footer: linear-gradient(135deg, #111318 0%, #181b22 60%, #101216 100%);
   --nav-height: 78px;
   --radius-lg: 22px;
   --radius-md: 14px;
@@ -1786,4 +1781,253 @@ button {
     opacity: 1;
     transform: none;
   }
+}
+
+
+/* =====================================================================
+   Minimalist Light Showroom Theme — White / Pearl, Graphite & Crimson
+   ===================================================================== */
+
+body {
+  background: #fafaf9;
+  color: #181b20;
+}
+
+::selection {
+  background: rgba(185, 28, 28, 0.16);
+  color: #181b20;
+}
+
+:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 3px;
+}
+
+/* Navbar: frosted pearl white with hairline border & dark links */
+.navbar {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid #e7e5e4;
+}
+
+.navbar--scrolled {
+  box-shadow: 0 12px 30px -22px rgba(24, 27, 32, 0.25);
+  border-bottom-color: #d6d3d1;
+}
+
+.navbar__link {
+  color: #3f444e;
+}
+
+.navbar__link:hover,
+.navbar__link:focus-visible {
+  color: var(--crimson);
+}
+
+.navbar__link::after {
+  background: var(--crimson);
+}
+
+.navbar__login.btn--light {
+  background: #181b20;
+  color: #ffffff;
+  border-color: #181b20;
+}
+
+.navbar__login.btn--light:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #ffffff;
+}
+
+.navbar__burger span {
+  background: #181b20;
+}
+
+.navbar__mobile {
+  background: #ffffff;
+  border-top: 1px solid #e7e5e4;
+}
+
+.navbar__mobile-link {
+  color: #181b20;
+  border-bottom-color: #f1f1ef;
+}
+
+.navbar__mobile .btn--light {
+  background: #181b20;
+  color: #ffffff;
+  border-color: #181b20;
+}
+
+/* Hero: crisp white/pearl showroom with subtle crimson studio glow */
+.hero {
+  background:
+    radial-gradient(circle at 82% 28%, rgba(185, 28, 28, 0.08) 0%, transparent 48%),
+    linear-gradient(180deg, #ffffff 0%, #f5f5f4 100%);
+  color: #181b20;
+  border-bottom: 1px solid #e7e5e4;
+}
+
+.hero__glow {
+  background: radial-gradient(circle, rgba(24, 27, 32, 0.05), transparent 62%);
+}
+
+.hero__badge {
+  background: var(--crimson-soft);
+  color: var(--crimson);
+  border: 1px solid rgba(185, 28, 28, 0.24);
+}
+
+.hero__title {
+  color: #111318;
+}
+
+.hero__sub {
+  color: var(--crimson);
+}
+
+.hero__desc {
+  color: #525866;
+}
+
+.hero__specs li {
+  background: #ffffff;
+  color: #2c313a;
+  border: 1px solid #e5e7eb;
+}
+
+.hero__price-label {
+  color: #6b7280;
+}
+
+.hero__price strong {
+  color: #111318;
+}
+
+.hero__actions .btn--light {
+  background: #181b20;
+  color: #ffffff;
+  border-color: #181b20;
+}
+
+.hero__actions .btn--light:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #ffffff;
+}
+
+.hero__actions .btn--outline {
+  background: #ffffff;
+  color: #181b20;
+  border-color: #181b20;
+}
+
+.hero__actions .btn--outline:hover {
+  background: #f5f5f4;
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+.hero__card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 28px 60px -30px rgba(17, 19, 24, 0.22);
+}
+
+.hero__card-meta {
+  color: #6b7280;
+}
+
+.hero__card-meta strong,
+.hero__counter {
+  color: #181b20;
+}
+
+.hero__dot {
+  background: rgba(24, 27, 32, 0.2);
+}
+
+.hero__dot.is-active {
+  background: var(--crimson);
+}
+
+.hero__arrow {
+  background: #ffffff;
+  color: #181b20;
+  border: 1px solid #d6d3d1;
+}
+
+.hero__arrow:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+/* Section eyebrows & accents */
+.eyebrow {
+  color: var(--crimson);
+}
+
+.eyebrow::before {
+  background: var(--crimson);
+}
+
+.eyebrow--light {
+  color: #f87171;
+}
+
+.eyebrow--light::before {
+  background: #ef4444;
+}
+
+/* Offer cards */
+.car-card {
+  border: 1px solid #e7e5e4;
+}
+
+.car-card__tag {
+  background: #181b20;
+  color: #ffffff;
+}
+
+.car-card__save {
+  background: var(--crimson-soft);
+  color: var(--crimson);
+  border: 1px solid rgba(185, 28, 28, 0.2);
+}
+
+.car-card__link:hover {
+  color: var(--crimson);
+}
+
+/* Guarantee icon tiles */
+.guarantee-card {
+  border: 1px solid #e7e5e4;
+}
+
+.guarantee-card__icon {
+  background: #181b20;
+  color: #ffffff;
+}
+
+.guarantee-card:hover .guarantee-card__icon {
+  background: var(--crimson);
+}
+
+/* Primary dark buttons */
+.btn--dark:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+}
+
+/* Footer contrast & crimson hover */
+.footer__nav a:hover,
+.footer__contact a:hover {
+  color: #f87171;
+}
+
+.footer__social a:hover {
+  border-color: var(--crimson-bright);
+  color: #f87171;
 }
